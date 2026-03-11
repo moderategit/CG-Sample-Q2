@@ -1,0 +1,245 @@
+{
+  "info": {
+    "_postman_id": "1e506e78-adb5-45c4-8540-1125f8ed9026",
+    "name": "CoinGecko",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "26388873"
+  },
+  "item": [
+    {
+      "name": "Question 1",
+      "item": [
+        {
+          "name": "1_Introspection Query",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"query\": \"query IntrospectionQuery { __schema { types { name kind description } } }\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://gateway.thegraph.com/api/{{API_KEY}}/subgraphs/id/5zvR82QoaXYFyDEKLZ9t6v9adgnptxYpKpSbxtgVENFV",
+              "protocol": "https",
+              "host": [
+                "gateway",
+                "thegraph",
+                "com"
+              ],
+              "path": [
+                "api",
+                "{{API_KEY}}",
+                "subgraphs",
+                "id",
+                "5zvR82QoaXYFyDEKLZ9t6v9adgnptxYpKpSbxtgVENFV"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2_100 Pools",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"query\": \"{ pools(first: 100) { id token0 { id symbol } token1 { id symbol } } }\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://gateway.thegraph.com/api/{{API_KEY}}/subgraphs/id/5zvR82QoaXYFyDEKLZ9t6v9adgnptxYpKpSbxtgVENFV",
+              "protocol": "https",
+              "host": [
+                "gateway",
+                "thegraph",
+                "com"
+              ],
+              "path": [
+                "api",
+                "{{API_KEY}}",
+                "subgraphs",
+                "id",
+                "5zvR82QoaXYFyDEKLZ9t6v9adgnptxYpKpSbxtgVENFV"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "3_Top 100 Pools",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\"query\": \"{ pools(first: 100, orderBy: liquidity, orderDirection: desc, where: { createdAtTimestamp_gt: 1710000000 }) { id liquidity createdAtTimestamp token0 { id symbol } token1 { id symbol } } }\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://gateway.thegraph.com/api/{{API_KEY}}/subgraphs/id/5zvR82QoaXYFyDEKLZ9t6v9adgnptxYpKpSbxtgVENFV",
+              "protocol": "https",
+              "host": [
+                "gateway",
+                "thegraph",
+                "com"
+              ],
+              "path": [
+                "api",
+                "{{API_KEY}}",
+                "subgraphs",
+                "id",
+                "5zvR82QoaXYFyDEKLZ9t6v9adgnptxYpKpSbxtgVENFV"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "4_USDC_WETH",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\"query\": \"{ pool(id: \\\"0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8\\\") { id token0 { id symbol derivedETH } token1 { id symbol derivedETH } liquidity token0Price token1Price volumeToken0 volumeToken1 volumeUSD totalValueLockedUSD } }\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://gateway.thegraph.com/api/{{API_KEY}}/subgraphs/id/5zvR82QoaXYFyDEKLZ9t6v9adgnptxYpKpSbxtgVENFV",
+              "protocol": "https",
+              "host": [
+                "gateway",
+                "thegraph",
+                "com"
+              ],
+              "path": [
+                "api",
+                "{{API_KEY}}",
+                "subgraphs",
+                "id",
+                "5zvR82QoaXYFyDEKLZ9t6v9adgnptxYpKpSbxtgVENFV"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Question6",
+      "item": [
+        {
+          "name": "csv",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:5000/swap-price/csv?network=base&base_token_address=0x4200000000000000000000000000000000000006&tx_hash=0x2793f426c4b7efbfe0c6b7b22e7442bd21fa3b37ce04f1c1167898d761f71d77&swap_log_index=2247",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "swap-price",
+                "csv"
+              ],
+              "query": [
+                {
+                  "key": "network",
+                  "value": "base"
+                },
+                {
+                  "key": "base_token_address",
+                  "value": "0x4200000000000000000000000000000000000006"
+                },
+                {
+                  "key": "tx_hash",
+                  "value": "0x2793f426c4b7efbfe0c6b7b22e7442bd21fa3b37ce04f1c1167898d761f71d77"
+                },
+                {
+                  "key": "swap_log_index",
+                  "value": "2247"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "live",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:5000/swap-price/live?network=eth&base_token_address=0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48&tx_hash=0xf6f5ca1ef5910db901b004f85291d6b54539f7a4bb24db5c2eef3f9125161b0d&swap_log_index=0&pool_address=0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "swap-price",
+                "live"
+              ],
+              "query": [
+                {
+                  "key": "network",
+                  "value": "eth"
+                },
+                {
+                  "key": "base_token_address",
+                  "value": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+                },
+                {
+                  "key": "tx_hash",
+                  "value": "0xf6f5ca1ef5910db901b004f85291d6b54539f7a4bb24db5c2eef3f9125161b0d"
+                },
+                {
+                  "key": "swap_log_index",
+                  "value": "0"
+                },
+                {
+                  "key": "pool_address",
+                  "value": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "API_KEY",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}
